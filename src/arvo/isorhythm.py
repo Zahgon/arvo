@@ -44,42 +44,4 @@ def create_isorhythm(
     Returns:
         The stream created by the isorhythmic process.
     """
-
-    # Create pitches list
-    if not isinstance(pitches, stream.Stream):
-        pitches = tools.notes_to_stream(pitches)
-    color_list = []
-    for element in pitches.flat.notes:
-        color_list.append(element)
-
-    # Create durations list
-    if not isinstance(durations, stream.Stream):
-        durations = tools.durations_to_stream(durations)
-    talea_list = []
-    for element in durations.flat.notes:
-        talea_list.append(element.duration)
-
-    # Initialize function variables
-    color_index = 0
-    talea_index = 0
-    current_length = 0
-    post_stream = stream.Stream()
-
-    # Loop
-    while True:
-        current_element = copy.deepcopy(color_list[color_index])
-        current_element.duration = talea_list[talea_index]
-        post_stream.append(current_element)
-        color_index += 1
-        if color_index == len(color_list):
-            color_index = 0
-        talea_index += 1
-        if talea_index == len(talea_list):
-            talea_index = 0
-        current_length += 1
-        if length is None and color_index == 0 and talea_index == 0:
-            break
-        if length is not None and current_length == length:
-            break
-
-    return post_stream
+    pass

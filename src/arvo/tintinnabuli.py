@@ -1,6 +1,6 @@
 """
 
-Functions for generating Arvo Pärt-inspired tintinnabuli.
+Functions for generating Arvo PÃ¤rt-inspired tintinnabuli.
 
 """
 import enum
@@ -57,51 +57,4 @@ def create_t_voice(
     Returns:
         A stream that contains the new t-voice.
     """
-    # Create t-voice stream
-    t_voice = stream.Stream()
-
-    # Create t-voice pitch-class lists
-    if isinstance(t_chord, chord.Chord):
-        t_pitches = t_chord.pitches
-    else:
-        t_pitches = t_chord
-    t_pitch_classes = []
-    t_steps = []
-    for pitch_ in t_pitches:
-        if isinstance(pitch_, str):
-            pitch_ = pitch.Pitch(pitch_)
-        elif isinstance(pitch_, int):
-            pitch_ = pitch.Pitch(pitch_)
-        t_pitch_classes.append(pitch_.pitchClass)
-        t_steps.append(pitch_.step)
-
-    # Determine starting pitch direction
-    if direction is Direction.DOWN or direction is Direction.DOWN_ALTERNATE:
-        pitch_delta = -1
-    elif direction is Direction.UP or direction is Direction.UP_ALTERNATE:
-        pitch_delta = 1
-
-    temp_pitch = pitch.Pitch()
-
-    for m_note in m_voice.flat.notes:
-        temp_pitch.ps = m_note.pitch.ps
-        position_index = 0
-        while position_index < position:
-            temp_pitch.ps = temp_pitch.ps + pitch_delta
-            if temp_pitch.pitchClass in t_pitch_classes:
-                if t_mode is TMode.DIATONIC:
-                    if (
-                        temp_pitch.octave != m_note.pitch.octave
-                        or temp_pitch.step != m_note.pitch.step
-                    ):
-                        position_index += 1
-                else:
-                    position_index += 1
-        t_note = note.Note()
-        t_note.pitch.ps = temp_pitch.ps
-        t_note.duration = m_note.duration
-        t_voice.insert(m_note.offset, t_note)
-        if direction is Direction.UP_ALTERNATE or direction is Direction.DOWN_ALTERNATE:
-            pitch_delta *= -1
-
-    return t_voice
+    pass

@@ -32,16 +32,7 @@ def convert_stream(
     Returns:
         Converted stream.
     """
-    if stream_class is stream.Score:
-        post_stream = stream.Score()
-    elif stream_class is stream.Part:
-        post_stream = stream.Part()
-    elif stream_class is stream.Voice:
-        post_stream = stream.Voice()
-
-    for element in original_stream.elements:
-        post_stream.append(element)
-    return post_stream
+    pass
 
 
 def notes_to_stream(
@@ -57,18 +48,7 @@ def notes_to_stream(
     Returns:
         Stream containing a sequence of notes with the corresponding pitches.
     """
-    post_stream = stream.Stream()
-    for pitch_ in pitches:
-        if isinstance(pitch_, (str, pitch.Pitch)):
-            post_stream.append(note.Note(pitch_))
-        elif isinstance(pitch_, numbers.Number):
-            note_ = note.Note(pitch_)
-            if note_.pitch.accidental.name == "natural":
-                note_.pitch.accidental = None
-            post_stream.append(note_)
-        elif isinstance(pitch_, (note.Note, chord.Chord)):
-            post_stream.append(pitch_)
-    return post_stream
+    pass
 
 
 def durations_to_stream(
@@ -83,19 +63,7 @@ def durations_to_stream(
     Returns:
         Stream containing a sequence of notes with the corresponding durations.
     """
-    post_stream = stream.Stream()
-    for duration_ in durations:
-        if isinstance(duration_, numbers.Number):
-            new_note = note.Note()
-            new_note.duration = duration.Duration(duration_)
-            post_stream.append(new_note)
-        elif isinstance(duration_, duration.Duration):
-            new_note = note.Note()
-            new_note.duration = duration_
-            post_stream.append(new_note)
-        elif isinstance(duration_, note.Note):
-            post_stream.append(duration_)
-    return post_stream
+    pass
 
 
 def merge_streams(
@@ -114,17 +82,7 @@ def merge_streams(
     Returns:
 
     """
-    if stream_class is None:
-        post_stream = stream.Stream()
-    if stream_class is stream.Score:
-        post_stream = stream.Score()
-    elif stream_class is stream.Part:
-        post_stream = stream.Part()
-    elif stream_class is stream.Voice:
-        post_stream = stream.Voice()
-    for stream_ in streams:
-        post_stream.insert(0, stream_)
-    return post_stream
+    pass
 
 
 def append_stream(original_stream: stream.Stream, *streams: stream.Stream):
@@ -136,7 +94,4 @@ def append_stream(original_stream: stream.Stream, *streams: stream.Stream):
         original_stream: The stream to append to.
         *streams: Any number of streams to be appended to the original stream.
     """
-    for stream_ in streams:
-        h_offset = original_stream.highestTime
-        for element in stream_.elements:
-            original_stream.insert(element.offset + h_offset, element)
+    pass

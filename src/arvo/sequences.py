@@ -326,21 +326,12 @@ DIVISORS = [
 
 # Kolakoski sequences (credit to rosettacode.org)
 def _cycler(start_items):
-    return itertools.cycle(start_items).__next__
+    pass
 
 
 def _kolakoski_gen(start_items):
-    s, k = [], 0
-    c = _cycler(start_items)
-    while True:
-        c_next = c()
-        s.append(c_next)
-        sk = s[k]
-        yield sk
-        if sk > 1:
-            s += [c_next] * (sk - 1)
-        k += 1
+    pass
 
 
 def kolakoski(start_items=(1, 2), length=100):
-    return list(itertools.islice(_kolakoski_gen(start_items), length))
+    pass
